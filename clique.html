@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Botão Impossível 😈</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      position: absolute;
+      top: 40px;
+      text-align: center;
+      width: 100%;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tente clicar no botão e ganhe um presente 🎁</h1>
+  <button id="botao">Clique aqui!</button>
+
+  <script>
+    const botao = document.getElementById("botao");
+
+    botao.addEventListener("mouseover", () => {
+      // Calcula novas posições aleatórias
+      const x = Math.random() * (window.innerWidth - botao.offsetWidth);
+      const y = Math.random() * (window.innerHeight - botao.offsetHeight);
+      
+      // Move o botão
+      botao.style.left = `${x}px`;
+      botao.style.top = `${y}px`;
+    });
+
+    botao.addEventListener("click", () => {
+      alert("😱 COMO ASSIM?! Você conseguiu!");
+    });
+  </script>
+</body>
+</html>
